@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shogunate Japan Quiz</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #EFE7D4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+    .container {
+        width: 90%;
+        max-width: 800px;
+        background: white;
+        margin-top: 20px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .question {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+    button {
+        display: block;
+        width: 100%;
+        background: #8B0000;
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 6px;
+        font-size: 16px;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #b30000;
+    }
+    .option {
+        border: 2px solid #ccc;
+        padding: 12px;
+        border-radius: 6px;
+        margin: 8px 0;
+        cursor: pointer;
+    }
+    .option.correct {
+        background: #B1E39B;
+        border-color: #31a24c;
+    }
+    .option.wrong {
+        background: #F7AFAF;
+        border-color: #cf2a2a;
+    }
+    #result {
+        font-size: 24px;
+        text-align: center;
+        font-weight: bold;
+        margin-top: 25px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Shogunate Japan Quiz</h1>
+
+    <div id="quiz"></div>
+
+    <button onclick="nextQuestion()">Next Question</button>
+    <p id="result"></p>
+</div>
+
+<script>
+const quizData = [
+    {
+        question: "Who was the first Tokugawa shogun?",
+        options: ["Tokugawa Ieyasu", "Minamoto Yoritomo", "Toyotomi Hideyoshi"],
+        correct: 0
+    },
+    {
+        question: "What does the term 'Bushido' mean?",
+        options: ["Way of the warrior", "Sacred Emperor", "Land tax"],
+        correct: 0
+    },
+    {
+        question: "What class was at the bottom of the social hierarchy?",
+        options: ["Merchants", "Samurai", "Peasants"],
+        correct: 0
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuiz() {
+    const quizBox = document.getElementById("quiz");
+    quizBox.innerHTML = `
+        <h2 class="question">${quizData[current].question}</h2>
+        ${quizData[current].options
+            .map((opt, index) => `<div class='option' onclick='selectOption(this, ${index})'>${opt}</div>`)
+            .join("")}
+    `;
+}
+
+function selectOption(element, selected) {
+    const options = document.querySelectorAll(".option");
+
+    options.forEach((opt, index) => {
+        if (index === quizData[current].correct) {
+            opt.classList.add("correct");
+        }
+        if (index === selected && selected !== quizData[current].correct) {
+            opt.classList.add("wrong");
+        }
+    });
+
+    if (selected === quizData[current].correct) score++;
+}
+
+function nextQuestion() {
+    current++;
+    if (current < quizData.length) {
+        loadQuiz();
+    } else {
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("result").innerHTML = `Final Score: ${score}/${quizData.length}`;
+    }
+}
+
+loadQuiz();
+</script>
+</body>
+</html>
